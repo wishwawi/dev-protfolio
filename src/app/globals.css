@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05060a;
+  --foreground: #e9ecf5;
+  --muted: #9ea3af;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --accent: #7cf3c6;
+  --accent-strong: #5de0ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  min-height: 100vh;
+  background: #05060a; /* Fallback */
+  color: var(--foreground);
+  font-family: var(--font-display), "Space Grotesk", system-ui, -apple-system,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Complex gradients only on larger screens */
+@media (min-width: 768px) {
+  body {
+    background: radial-gradient(circle at 10% 20%, rgba(125, 255, 214, 0.12), transparent 25%),
+      radial-gradient(circle at 80% 10%, rgba(93, 224, 255, 0.14), transparent 20%),
+      radial-gradient(circle at 30% 80%, rgba(124, 243, 198, 0.18), transparent 22%),
+      linear-gradient(145deg, #05060a 0%, #060915 60%, #03040a 100%);
+  }
+}
+
+::selection {
+  background: rgba(124, 243, 198, 0.25);
+  color: var(--foreground);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Blur only on larger screens to save GPU on mobile */
+@media (min-width: 768px) {
+  .glass-panel {
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.grid-accent {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+/* Avoid work on offscreen sections on load */
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
